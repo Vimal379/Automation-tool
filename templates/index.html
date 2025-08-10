@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All-in-One AI Toolkit</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔧 All-in-One AI Toolkit</h1>
+      </header>
+
+      <div class="main-content">
+        <aside class="sidebar">
+          <h2>Select Task</h2>
+          <ul class="menu">
+            <li data-task="speech">
+              <i class="fas fa-microphone"></i> Speech to Text (Mic)
+            </li>
+            <li data-task="photo">
+              <i class="fas fa-camera"></i> Capture Photo
+            </li>
+            <li data-task="video"><i class="fas fa-video"></i> Record Video</li>
+            <li data-task="search">
+              <i class="fas fa-search"></i> Google Search Links
+            </li>
+            <li data-task="route">
+              <i class="fas fa-map-marked-alt"></i> Find Route on Map
+            </li>
+            <li data-task="email">
+              <i class="fas fa-envelope"></i> Send Email with Attachment
+            </li>
+            <li data-task="gemini">
+              <i class="fas fa-robot"></i> Prompt Gemini with Mic
+            </li>
+            <li data-task="image">
+              <i class="fas fa-image"></i> Generate Image with Gemini
+            </li>
+            <li data-task="whatsapp">
+              <i class="fab fa-whatsapp"></i> Send SMS Message
+            </li>
+            <li data-task="weather">
+              <i class="fas fa-cloud-sun"></i> Get Weather by City
+            </li>
+            <li data-task="location">
+              <i class="fas fa-map-pin"></i> Get Current Location & IP
+            </li>
+          </ul>
+        </aside>
+
+        <main class="task-area">
+          <div class="welcome-message">
+            <h2>Welcome to the AI Toolkit!</h2>
+            <p>Select a task from the menu to get started.</p>
+          </div>
+
+          <!-- Speech to Text -->
+          <div class="task-panel" id="speech-panel">
+            <h2><i class="fas fa-microphone"></i> Speech to Text</h2>
+            <button id="record-btn" class="btn">Record and Convert</button>
+            <div class="result-box" id="speech-result"></div>
+          </div>
+
+          <!-- Capture Photo -->
+          <div class="task-panel" id="photo-panel">
+            <h2><i class="fas fa-camera"></i> Capture Photo</h2>
+            <button id="capture-btn" class="btn">Capture Photo</button>
+            <div class="result-box">
+              <img
+                id="captured-photo"
+                src=""
+                alt="Captured Photo"
+                style="display: none"
+              />
+            </div>
+          </div>
+
+          <!-- Record Video -->
+          <div class="task-panel" id="video-panel">
+            <h2><i class="fas fa-video"></i> Record Video</h2>
+            <div class="form-group">
+              <label for="duration">Duration (seconds):</label>
+              <input type="range" id="duration" min="1" max="10" value="5" />
+              <span id="duration-value">5</span>
+            </div>
+            <button id="record-video-btn" class="btn">Record Video</button>
+            <div class="result-box">
+              <video id="recorded-video" controls autoplay style="display: none"></video>
+            </div>
+          </div>
+
+          <!-- Google Search -->
+          <div class="task-panel" id="search-panel">
+            <h2><i class="fas fa-search"></i> Google Search</h2>
+            <div class="form-group">
+              <input
+                type="text"
+                id="search-query"
+                placeholder="Enter search query"
+              />
+            </div>
+            <button id="search-btn" class="btn">Search</button>
+            <div class="result-box" id="search-results"></div>
+          </div>
+
+          <!-- Route on Map -->
+          <div class="task-panel" id="route-panel">
+            <h2><i class="fas fa-map-marked-alt"></i> Find Route on Map</h2>
+            <div class="form-group">
+              <input type="text" id="source" placeholder="Source location" />
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                id="destination"
+                placeholder="Destination location"
+              />
+            </div>
+            <button id="plot-route-btn" class="btn">Plot Route</button>
+            <div class="result-box">
+              <iframe
+                id="route-map"
+                style="display: none; width: 100%; height: 500px; border: none"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Send Email -->
+          <div class="task-panel" id="email-panel">
+            <h2><i class="fas fa-envelope"></i> Send Email with Attachment</h2>
+            <div class="form-group">
+              <input type="file" id="email-file" />
+            </div>
+            <div class="form-group">
+              <input type="email" id="to-email" placeholder="Recipient email" />
+            </div>
+            <button id="send-email-btn" class="btn">Send Email</button>
+            <div class="result-box" id="email-result"></div>
+          </div>
+
+          <!-- Prompt Gemini -->
+          <div class="task-panel" id="gemini-panel">
+            <h2><i class="fas fa-robot"></i> Prompt Gemini</h2>
+            <div class="form-group">
+              <textarea
+                id="gemini-question"
+                placeholder="Enter your question"
+              ></textarea>
+            </div>
+            <button id="ask-gemini-btn" class="btn">Ask Gemini</button>
+            <div class="result-box" id="gemini-response"></div>
+          </div>
+
+          <!-- Generate Image -->
+          <div class="task-panel" id="image-panel">
+            <h2><i class="fas fa-image"></i> Generate Image with Gemini</h2>
+            <div class="form-group">
+              <textarea
+                id="image-prompt"
+                placeholder="Describe the image you want to generate"
+              ></textarea>
+            </div>
+            <button id="generate-image-btn" class="btn">Generate Image</button>
+            <div class="result-box">
+              <img
+                id="generated-image"
+                src=""
+                alt="Generated Image"
+                style="display: none"
+              />
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="task-panel" id="whatsapp-panel">
+            <h2><i class="fab fa-whatsapp"></i> Send WhatsApp Message</h2>
+            <div class="form-group">
+              <input
+                type="text"
+                id="whatsapp-number"
+                placeholder="Phone number with country code"
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                id="whatsapp-message"
+                placeholder="Your message"
+              ></textarea>
+            </div>
+            <button id="send-whatsapp-btn" class="btn">Send Message</button>
+            <div class="result-box" id="whatsapp-result"></div>
+          </div>
+
+          <!-- Weather -->
+          <div class="task-panel" id="weather-panel">
+            <h2><i class="fas fa-cloud-sun"></i> Get Weather by City</h2>
+            <div class="form-group">
+              <input type="text" id="city-name" placeholder="City name" />
+            </div>
+            <button id="get-weather-btn" class="btn">Get Weather</button>
+            <div class="result-box" id="weather-result"></div>
+          </div>
+
+          <!-- Location -->
+          <div class="task-panel" id="location-panel">
+            <h2><i class="fas fa-map-pin"></i> Get Current Location & IP</h2>
+            <button id="get-location-btn" class="btn">Get Location Info</button>
+            <div class="result-box">
+              <pre id="location-result"></pre>
+              <p id="ip-result"></p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>

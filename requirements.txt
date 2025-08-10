@@ -1,0 +1,13 @@
+Flask
+opencv-python
+SpeechRecognition
+google-generativeai
+folium
+geopy
+twilio
+beautifulsoup4
+google
+requests
+email-validator
+python-dotenv
+Werkzeug
